@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TKS EXCHANGE | Soluciones Digitales & Remesas</title>
+
+<meta name="description" content="TKS EXCHANGE - Soluciones digitales, remesas y compra y venta de USDT.">
+
+<style>
+
+/* =========================================================
+   TKS EXCHANGE
+   LANDING PAGE - TODO EN UN SOLO HTML
+   ========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#060d14;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button{
+    font-family:inherit;
+}
+
+:root{
+    --dark:#060d14;
+    --dark2:#09131d;
+    --dark3:#0d1925;
+    --gold:#e6bd69;
+    --gold2:#f2cd7a;
+    --gold3:#b98b3e;
+    --blue:#3674bb;
+    --blue2:#5c98e3;
+    --text:#f7f7f7;
+    --muted:#b9c0c9;
+    --border:rgba(226,190,108,.35);
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:9999;
+    background:rgba(5,12,19,.96);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+.navbar{
+    width:94%;
+    max-width:1350px;
+    height:101px;
+    margin:auto;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:30px;
+}
+
+
+/* LOGO */
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    color:var(--gold2);
+    font-size:25px;
+    font-weight:900;
+    letter-spacing:.4px;
+    white-space:nowrap;
+}
+
+.logo-cube{
+    width:53px;
+    height:53px;
+    position:relative;
+
+    border:3px solid var(--gold);
+    transform:rotate(30deg);
+
+    clip-path:polygon(
+        50% 0%,
+        100% 25%,
+        100% 75%,
+        50% 100%,
+        0% 75%,
+        0% 25%
+    );
+}
+
+.logo-cube::before{
+    content:"";
+    position:absolute;
+
+    width:31px;
+    height:31px;
+
+    left:8px;
+    top:8px;
+
+    border:2px solid var(--gold);
+
+    clip-path:polygon(
+        50% 0%,
+        100% 25%,
+        100% 75%,
+        50% 100%,
+        0% 75%,
+        0% 25%
+    );
+}
+
+.logo-cube::after{
+    content:"";
+    position:absolute;
+
+    width:17px;
+    height:25px;
+
+    left:14px;
+    top:10px;
+
+    border-left:2px solid var(--gold);
+    border-right:2px solid var(--gold);
+}
+
+
+/* MENU */
+
+.menu{
+    display:flex;
+    align-items:center;
+    gap:36px;
+}
+
+.menu a{
+    position:relative;
+
+    color:#bfc2c8;
+    font-size:16px;
+    font-weight:700;
+
+    padding:39px 0 34px;
+
+    transition:.25s;
+}
+
+.menu a:hover{
+    color:var(--gold2);
+}
+
+.menu a.active{
+    color:var(--gold2);
+}
+
+.menu a.active::after{
+    content:"";
+
+    position:absolute;
+
+    height:3px;
+
+    left:0;
+    right:0;
+    bottom:27px;
+
+    background:var(--gold2);
+}
+
+.open-account{
+    border:1px solid var(--gold);
+    border-radius:12px;
+
+    padding:13px 30px !important;
+
+    color:var(--gold2) !important;
+
+    box-shadow:
+        inset 0 0 20px rgba(230,189,105,.05),
+        0 0 15px rgba(230,189,105,.04);
+}
+
+.open-account:hover{
+    background:rgba(230,189,105,.08);
+}
+
+
+/* MOBILE MENU BUTTON */
+
+.menu-button{
+    display:none;
+
+    width:44px;
+    height:44px;
+
+    border:1px solid var(--gold);
+    border-radius:8px;
+
+    background:transparent;
+
+    color:var(--gold2);
+    font-size:25px;
+
+    cursor:pointer;
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero{
+    position:relative;
+
+    min-height:475px;
+
+    overflow:hidden;
+
+    background:
+        radial-gradient(
+            circle at 70% 45%,
+            #12314c 0%,
+            #0a1825 38%,
+            #060d14 75%
+        );
+}
+
+
+/* TECH BACKGROUND */
+
+.hero::before{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    opacity:.5;
+
+    background-image:
+        linear-gradient(
+            120deg,
+            transparent 0%,
+            rgba(56,113,177,.18) 31%,
+            transparent 32%
+        ),
+        linear-gradient(
+            30deg,
+            transparent 0%,
+            rgba(67,130,195,.15) 53%,
+            transparent 54%
+        ),
+        linear-gradient(
+            150deg,
+            transparent 0%,
+            rgba(220,178,83,.08) 64%,
+            transparent 65%
+        );
+    
+    background-size:
+        600px 260px,
+        700px 300px,
+        800px 350px;
+    
+    animation:moveBackground 20s linear infinite;
+}
+
+@keyframes moveBackground{
+    0%{
+        background-position:0 0,0 0,0 0;
+    }
+
+    100%{
+        background-position:300px 100px,-300px 120px,200px -100px;
+    }
+}
+
+
+/* LIGHT POINTS */
+
+.hero::after{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    pointer-events:none;
+
+    background-image:
+        radial-gradient(circle,rgba(255,210,113,.8) 0 1px,transparent 2px),
+        radial-gradient(circle,rgba(76,148,226,.6) 0 1px,transparent 2px);
+
+    background-size:140px 100px,170px 120px;
+
+    opacity:.35;
+}
+
+
+/* HERO CONTAINER */
+
+.hero-container{
+    position:relative;
+    z-index:2;
+
+    width:92%;
+    max-width:1240px;
+
+    min-height:475px;
+
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:1.25fr .75fr;
+
+    align-items:center;
+
+    gap:50px;
+}
+
+
+/* HERO TEXT */
+
+.hero-small{
+    color:var(--gold2);
+
+    font-size:39px;
+    font-weight:900;
+
+    margin-bottom:2px;
+}
+
+.hero h1{
+    font-size:42px;
+    line-height:1.05;
+
+    margin-bottom:9px;
+
+    letter-spacing:-1px;
+}
+
+.hero h1 span{
+    color:#fff;
+}
+
+.hero-subtitle{
+    color:var(--gold2);
+
+    font-size:27px;
+    font-weight:800;
+
+    margin-bottom:13px;
+}
+
+.hero-subtitle span{
+    color:#7f8b99;
+    margin:0 4px;
+}
+
+.hero-description{
+    max-width:780px;
+
+    color:#f1f1f1;
+
+    font-size:17px;
+    line-height:1.4;
+
+    font-weight:700;
+}
+
+
+/* BUTTONS */
+
+.hero-buttons{
+    display:flex;
+    gap:22px;
+
+    margin-top:20px;
+}
+
+.btn{
+    min-height:48px;
+
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:12px 24px;
+
+    border-radius:9px;
+
+    font-size:17px;
+    font-weight:900;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+.btn-gold{
+    color:#101820;
+
+    background:linear-gradient(
+        135deg,
+        #f5d27f,
+        #dfb65e
+    );
+
+    box-shadow:0 8px 25px rgba(0,0,0,.3);
+}
+
+.btn-outline{
+    color:#619be7;
+
+    border:2px solid #376eae;
+
+    background:rgba(7,16,25,.6);
+}
+
+.btn-outline:hover{
+    background:rgba(53,113,184,.12);
+}
+
+
+/* TRUST */
+
+.trust{
+    display:flex;
+
+    gap:34px;
+
+    margin-top:13px;
+}
+
+.trust-item{
+    display:flex;
+    align-items:center;
+
+    gap:8px;
+
+    color:#ddd;
+
+    font-size:12px;
+    font-weight:700;
+}
+
+.trust-icon{
+    color:var(--gold2);
+    font-size:23px;
+}
+
+
+/* =========================================================
+   DASHBOARD
+   ========================================================= */
+
+.dashboard{
+    padding:20px;
+
+    border-radius:14px;
+
+    border:1px solid rgba(255,255,255,.18);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(17,30,43,.9),
+            rgba(7,15,24,.78)
+        );
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,.45),
+        inset 0 0 25px rgba(255,255,255,.015);
+}
+
+.dashboard-title{
+    color:#d0d2d6;
+
+    font-size:17px;
+    font-weight:700;
+}
+
+.dashboard-balance{
+    margin-top:2px;
+
+    font-size:35px;
+    font-weight:900;
+}
+
+.dashboard-balance small{
+    font-size:20px;
+}
+
+.dashboard-growth{
+    color:#58bd94;
+
+    font-size:14px;
+    font-weight:800;
+
+    margin-top:1px;
+}
+
+.dashboard-row{
+    display:flex;
+    align-items:center;
+
+    gap:11px;
+
+    padding:10px;
+
+    margin-top:12px;
+
+    border-radius:7px;
+
+    background:rgba(26,41,56,.72);
+}
+
+.dashboard-row.full{
+    margin-top:8px;
+}
+
+.dashboard-icon{
+    width:29px;
+    height:29px;
+
+    flex-shrink:0;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:6px;
+
+    font-weight:900;
+}
+
+.dashboard-icon.gold{
+    color:#15202b;
+    background:#e2b85e;
+}
+
+.dashboard-icon.blue{
+    color:#92c5ff;
+    background:#173f6b;
+}
+
+.dashboard-icon.green{
+    color:#81d7ad;
+    background:#1c5c47;
+}
+
+.dashboard-row b{
+    display:block;
+
+    font-size:13px;
+}
+
+.dashboard-row small{
+    display:block;
+
+    margin-top:2px;
+
+    color:#aeb8c3;
+
+    font-size:11px;
+}
+
+
+/* =========================================================
+   GENERAL SECTIONS
+   ========================================================= */
+
+.section{
+    padding:22px 0;
+}
+
+.section-container{
+    width:92%;
+    max-width:1240px;
+    margin:auto;
+}
+
+.section-label{
+    width:max-content;
+
+    margin:0 auto 2px;
+
+    padding:3px 14px;
+
+    border-radius:10px;
+
+    color:#f2cf7c;
+
+    background:#20486f;
+
+    font-size:14px;
+    font-weight:900;
+}
+
+.section-title{
+    text-align:center;
+
+    font-size:27px;
+
+    margin-bottom:4px;
+}
+
+.section-description{
+    max-width:1100px;
+
+    margin:0 auto 18px;
+
+    text-align:center;
+
+    color:#e1e3e6;
+
+    font-size:15px;
+
+    line-height:1.3;
+
+    font-weight:700;
+}
+
+
+/* =========================================================
+   ABOUT
+   ========================================================= */
+
+.about{
+    background:
+        linear-gradient(
+            180deg,
+            #071019,
+            #0a1621
+        );
+}
+
+.about-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:25px;
+}
+
+.about-card{
+    display:flex;
+    align-items:center;
+
+    gap:15px;
+
+    min-height:75px;
+
+    padding:12px 17px;
+
+    border-radius:10px;
+
+    border:1px solid var(--border);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(8,17,27,.9),
+            rgba(7,14,22,.65)
+        );
+}
+
+.round-icon{
+    width:44px;
+    height:44px;
+
+    flex-shrink:0;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:50%;
+
+    font-size:24px;
+}
+
+.round-icon.gold{
+    color:#17212b;
+    background:#e4bb63;
+}
+
+.round-icon.blue{
+    color:#a5ceff;
+    background:#174a7d;
+}
+
+.about-card h3{
+    font-size:20px;
+
+    margin-bottom:1px;
+}
+
+.about-card p{
+    color:#f0f0f0;
+
+    font-size:13px;
+    font-weight:700;
+
+    line-height:1.15;
+}
+
+
+/* =========================================================
+   SERVICES
+   ========================================================= */
+
+.services{
+    background:
+        linear-gradient(
+            180deg,
+            #0c1823,
+            #101d29
+        );
+}
+
+.services-grid{
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:11px 45px;
+}
+
+.service{
+    display:flex;
+    align-items:flex-start;
+
+    gap:14px;
+
+    min-height:87px;
+
+    padding:10px 17px;
+
+    border-radius:10px;
+
+    border:1px solid var(--border);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(7,14,21,.9),
+            rgba(9,18,28,.7)
+        );
+
+    transition:.25s;
+}
+
+.service:hover{
+    transform:translateY(-3px);
+
+    border-color:var(--gold2);
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.2);
+}
+
+.service-icon{
+    width:44px;
+    height:44px;
+
+    flex-shrink:0;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:50%;
+
+    font-size:24px;
+}
+
+.service-icon.gold{
+    color:#17212b;
+    background:#e3b95f;
+}
+
+.service-icon.blue{
+    color:#9bc8ff;
+    background:#184c80;
+}
+
+.service h3{
+    font-size:20px;
+
+    margin-bottom:2px;
+}
+
+.service p{
+    color:#eeeeee;
+
+    font-size:13px;
+
+    line-height:1.12;
+
+    font-weight:700;
+}
+
+.pill{
+    display:inline-block;
+
+    padding:3px 13px;
+
+    margin-top:5px;
+
+    border-radius:8px;
+
+    font-size:11px;
+
+    font-weight:900;
+}
+
+.pill.gold{
+    color:#19212a;
+    background:#e9c86f;
+}
+
+.pill.blue{
+    color:#fff;
+    background:#2b67a5;
+}
+
+
+/* =========================================================
+   SECURITY
+   ========================================================= */
+
+.security{
+    background:#09141f;
+}
+
+.security-box{
+    display:flex;
+
+    justify-content:space-between;
+    align-items:center;
+
+    gap:30px;
+
+    padding:27px 30px;
+
+    border-radius:14px;
+
+    border:1px solid rgba(67,125,190,.3);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(10,24,38,.8),
+            rgba(5,13,21,.8)
+        );
+}
+
+.security-content .section-label{
+    margin:0;
+}
+
+.security-content .section-title{
+    text-align:left;
+
+    margin:6px 0;
+}
+
+.security-content p{
+    max-width:750px;
+
+    color:#c8cfd8;
+
+    font-size:14px;
+
+    line-height:1.5;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+footer{
+    background:#060e16;
+
+    border-top:1px solid rgba(255,255,255,.05);
+}
+
+.footer-main{
+    width:92%;
+    max-width:1240px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+        1.1fr 1.1fr .9fr;
+
+    gap:45px;
+
+    padding:22px 0;
+}
+
+.footer-logo{
+    font-size:23px;
+}
+
+.footer-brand-subtitle{
+    color:var(--gold2);
+
+    margin-top:3px;
+
+    font-weight:800;
+
+    font-size:14px;
+}
+
+.footer-brand-description{
+    color:#dfe1e5;
+
+    max-width:320px;
+
+    margin-top:8px;
+
+    font-size:12px;
+
+    line-height:1.4;
+
+    font-weight:700;
+}
+
+.footer-column h4{
+    color:#5d94df;
+
+    font-size:14px;
+
+    margin-bottom:9px;
+}
+
+.wallet{
+    margin:7px 0;
+
+    color:#e3e5e8;
+
+    font-size:12px;
+
+    font-weight:700;
+}
+
+.wallet span{
+    display:block;
+
+    color:#fff;
+
+    font-family:monospace;
+
+    font-size:11px;
+
+    word-break:break-all;
+
+    margin-top:2px;
+}
+
+.contact-item{
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:8px;
+
+    margin:8px 0;
+
+    color:#e4e5e8;
+
+    font-size:12px;
+
+    font-weight:700;
+}
+
+.contact-item a{
+    transition:.2s;
+}
+
+.contact-item a:hover{
+    color:var(--gold2);
+}
+
+.footer-bottom{
+    padding:11px 15px;
+
+    text-align:center;
+
+    border-top:1px solid rgba(255,255,255,.08);
+
+    color:#bfc4cc;
+
+    font-size:11px;
+}
+
+.footer-bottom a{
+    color:var(--gold2);
+}
+
+
+/* =========================================================
+   FLOATING WHATSAPP
+   ========================================================= */
+
+.whatsapp-float{
+    position:fixed;
+
+    right:20px;
+    bottom:20px;
+
+    z-index:999;
+
+    width:58px;
+    height:58px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:50%;
+
+    color:white;
+
+    background:#25D366;
+
+    font-size:28px;
+
+    box-shadow:
+        0 7px 25px rgba(0,0,0,.4);
+
+    transition:.25s;
+}
+
+.whatsapp-float:hover{
+    transform:scale(1.08);
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media(max-width:1000px){
+
+    .menu{
+        gap:20px;
+    }
+
+    .menu a{
+        font-size:14px;
+    }
+
+    .hero-container{
+        grid-template-columns:1fr;
+    }
+
+    .dashboard{
+        display:none;
+    }
+
+    .about-grid{
+        grid-template-columns:1fr;
+    }
+
+    .services-grid{
+        grid-template-columns:1fr;
+    }
+
+    .footer-main{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+
+@media(max-width:720px){
+
+    .navbar{
+        height:76px;
+    }
+
+    .logo{
+        font-size:18px;
+    }
+
+    .logo-cube{
+        width:42px;
+        height:42px;
+    }
+
+    .menu-button{
+        display:block;
+    }
+
+    .menu{
+        position:absolute;
+
+        display:none;
+
+        top:76px;
+        left:4%;
+        right:4%;
+
+        padding:15px;
+
+        flex-direction:column;
+        align-items:stretch;
+
+        gap:0;
+
+        border-radius:10px;
+
+        border:1px solid rgba(230,189,105,.3);
+
+        background:#08121c;
+
+        box-shadow:0 20px 50px rgba(0,0,0,.45);
+    }
+
+    .menu.show{
+        display:flex;
+    }
+
+    .menu a{
+        padding:12px;
+
+        font-size:15px;
+    }
+
+    .menu a.active::after{
+        display:none;
+    }
+
+    .open-account{
+        text-align:center;
+
+        margin-top:7px;
+    }
+
+
+    .hero{
+        min-height:550px;
+    }
+
+    .hero-container{
+        min-height:550px;
+
+        width:90%;
+    }
+
+    .hero-small{
+        font-size:29px;
+    }
+
+    .hero h1{
+        font-size:32px;
+    }
+
+    .hero-subtitle{
+        font-size:21px;
+    }
+
+    .hero-description{
+        font-size:15px;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+
+        gap:10px;
+    }
+
+    .trust{
+        gap:14px;
+
+        flex-wrap:wrap;
+    }
+
+    .section{
+        padding:19px 0;
+    }
+
+    .section-title{
+        font-size:24px;
+    }
+
+    .about-card h3{
+        font-size:17px;
+    }
+
+    .service h3{
+        font-size:17px;
+    }
+
+    .security-box{
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        padding:22px;
+    }
+
+    .footer-main{
+        grid-template-columns:1fr;
+
+        gap:25px;
+    }
+
+    .whatsapp-float{
+        width:54px;
+        height:54px;
+
+        right:15px;
+        bottom:15px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+     ===================================================== -->
+
+<header>
+
+<div class="navbar">
+
+<a href="#inicio" class="logo">
+
+<div class="logo-cube"></div>
+
+<span>TKS EXCHANGE</span>
+
+</a>
+
+
+<button
+class="menu-button"
+id="menuButton"
+aria-label="Abrir menú">
+☰
+</button>
+
+
+<nav class="menu" id="menu">
+
+<a href="#inicio" class="active">
+Inicio
+</a>
+
+<a href="#quienes">
+Quienes Somos
+</a>
+
+<a href="#servicios">
+Servicios
+</a>
+
+<a href="#seguridad">
+Seguridad
+</a>
+
+<a href="#contacto">
+Contacto
+</a>
+
+<a
+href="#"
+class="open-account whatsapp"
+data-message="Hola TKS EXCHANGE, quiero abrir una cuenta. Me gustaría conocer los requisitos."
+>
+Abrir Cuenta
+</a>
+
+</nav>
+
+</div>
+
+</header>
+
+
+
+<!-- =====================================================
+     HERO
+     ===================================================== -->
+
+<section class="hero" id="inicio">
+
+<div class="hero-container">
+
+
+<div class="hero-text">
+
+<div class="hero-small">
+TKS EXCHANGE
+</div>
+
+
+<h1>
+Soluciones Digitales <span>&</span> Remesas
+</h1>
+
+
+<div class="hero-subtitle">
+Seguridad
+<span>•</span>
+Rapidez
+<span>•</span>
+Confianza
+</div>
+
+
+<p class="hero-description">
+
+Transferencias seguras entre USA y Cuba.
+Compra y venta de USDT al mejor tipo de cambio.
+Pagos en CUP, MLC y Zelle con soporte 24/7.
+
+</p>
+
+
+<div class="hero-buttons">
+
+<a
+href="#"
+class="btn btn-gold whatsapp"
+data-message="Hola TKS EXCHANGE, quiero enviar una remesa de USA a Cuba. Necesito información sobre el proceso."
+>
+Enviar Remesa ahora →
+</a>
+
+
+<a
+href="#"
+class="btn btn-outline whatsapp"
+data-message="Hola TKS EXCHANGE, quiero cotizar USDT. ¿Cuál es la tasa actual?"
+>
+Cotizar USDT
+</a>
+
+</div>
+
+
+<div class="trust">
+
+<div class="trust-item">
+
+<span class="trust-icon">♢</span>
+
+<span>
+Licenciado<br>
+& Regulado
+</span>
+
+</div>
+
+
+<div class="trust-item">
+
+<span class="trust-icon">▣</span>
+
+<span>
+Encriptado<br>
+256-bit
+</span>
+
+</div>
+
+
+<div class="trust-item">
+
+<span class="trust-icon">◷</span>
+
+<span>
+Soporte 24/7
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- DASHBOARD -->
+
+<div class="dashboard">
+
+<div class="dashboard-title">
+Saldo Total
+</div>
+
+<div class="dashboard-balance">
+$12,450.80 <small>USD</small>
+</div>
+
+<div class="dashboard-growth">
++4.2% Hoy ↑
+</div>
+
+
+<div class="dashboard-row">
+
+<div class="dashboard-icon gold">
+→
+</div>
+
+<div>
+<b>
+Recibir USDT - Recibido
+</b>
+
+<small>
++500 USDT
+</small>
+</div>
+
+</div>
+
+
+<div class="dashboard-row">
+
+<div class="dashboard-icon blue">
+▤
+</div>
+
+<div>
+<b>
+Remesa a Cuba - MLC
+</b>
+
+<small>
+150,000
+</small>
+</div>
+
+</div>
+
+
+<div class="dashboard-row full">
+
+<div class="dashboard-icon green">
+✓
+</div>
+
+<div>
+<b>
+Pago Zelle
+</b>
+
+<small>
+Confirmado
+</small>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     QUIENES SOMOS
+     ===================================================== -->
+
+<section class="section about" id="quienes">
