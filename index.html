@@ -6,15 +6,7 @@
 
 <title>TKS EXCHANGE | Soluciones Digitales & Remesas</title>
 
-<meta name="description" content="TKS EXCHANGE - Soluciones digitales, remesas y compra y venta de USDT.">
-
 <style>
-
-/* =========================================================
-   TKS EXCHANGE
-   LANDING PAGE - TODO EN UN SOLO HTML
-   ========================================================= */
-
 *{
     margin:0;
     padding:0;
@@ -26,8 +18,8 @@ html{
 }
 
 body{
-    font-family:Arial, Helvetica, sans-serif;
-    background:#060d14;
+    font-family:Arial,Helvetica,sans-serif;
+    background:#070e16;
     color:#fff;
     overflow-x:hidden;
 }
@@ -37,386 +29,289 @@ a{
     color:inherit;
 }
 
-button{
-    font-family:inherit;
-}
-
 :root{
-    --dark:#060d14;
-    --dark2:#09131d;
-    --dark3:#0d1925;
-    --gold:#e6bd69;
-    --gold2:#f2cd7a;
-    --gold3:#b98b3e;
-    --blue:#3674bb;
-    --blue2:#5c98e3;
-    --text:#f7f7f7;
-    --muted:#b9c0c9;
-    --border:rgba(226,190,108,.35);
+    --bg:#070e16;
+    --bg2:#0a141f;
+    --bg3:#101c28;
+    --gold:#e7bd68;
+    --gold2:#f5d27f;
+    --blue:#3979bc;
+    --blue2:#62a0e8;
+    --text:#f4f4f4;
+    --muted:#b9c1ca;
+    --border:rgba(230,190,105,.38);
 }
 
 
-/* =========================================================
+/* =========================
    HEADER
-   ========================================================= */
+========================= */
 
-header{
+.header{
+    height:101px;
     position:sticky;
     top:0;
-    z-index:9999;
-    background:rgba(5,12,19,.96);
+    z-index:1000;
+    background:rgba(5,12,19,.97);
+    border-bottom:1px solid rgba(255,255,255,.06);
     backdrop-filter:blur(15px);
-    border-bottom:1px solid rgba(255,255,255,.05);
 }
 
 .navbar{
     width:94%;
-    max-width:1350px;
-    height:101px;
+    max-width:1340px;
+    height:100%;
     margin:auto;
 
     display:flex;
     align-items:center;
     justify-content:space-between;
-    gap:30px;
+    gap:25px;
 }
-
-
-/* LOGO */
 
 .logo{
     display:flex;
     align-items:center;
-    gap:15px;
+    gap:14px;
     color:var(--gold2);
     font-size:25px;
     font-weight:900;
-    letter-spacing:.4px;
     white-space:nowrap;
 }
 
-.logo-cube{
+.cube{
     width:53px;
     height:53px;
     position:relative;
-
     border:3px solid var(--gold);
     transform:rotate(30deg);
-
     clip-path:polygon(
-        50% 0%,
+        50% 0,
         100% 25%,
         100% 75%,
         50% 100%,
-        0% 75%,
-        0% 25%
+        0 75%,
+        0 25%
     );
 }
 
-.logo-cube::before{
+.cube:before{
     content:"";
     position:absolute;
-
-    width:31px;
-    height:31px;
-
-    left:8px;
-    top:8px;
-
+    width:33px;
+    height:33px;
+    left:7px;
+    top:7px;
     border:2px solid var(--gold);
-
     clip-path:polygon(
-        50% 0%,
+        50% 0,
         100% 25%,
         100% 75%,
         50% 100%,
-        0% 75%,
-        0% 25%
+        0 75%,
+        0 25%
     );
 }
 
-.logo-cube::after{
+.cube:after{
     content:"";
     position:absolute;
-
-    width:17px;
+    width:18px;
     height:25px;
-
     left:14px;
     top:10px;
-
     border-left:2px solid var(--gold);
     border-right:2px solid var(--gold);
 }
 
-
-/* MENU */
-
-.menu{
+.nav{
     display:flex;
     align-items:center;
-    gap:36px;
+    gap:34px;
 }
 
-.menu a{
+.nav a{
     position:relative;
-
-    color:#bfc2c8;
+    padding:40px 0 34px;
+    color:#bfc3ca;
     font-size:16px;
     font-weight:700;
-
-    padding:39px 0 34px;
-
     transition:.25s;
 }
 
-.menu a:hover{
+.nav a:hover{
     color:var(--gold2);
 }
 
-.menu a.active{
+.nav a.active{
     color:var(--gold2);
 }
 
-.menu a.active::after{
+.nav a.active:after{
     content:"";
-
     position:absolute;
-
-    height:3px;
-
     left:0;
     right:0;
-    bottom:27px;
-
+    bottom:28px;
+    height:3px;
     background:var(--gold2);
 }
 
 .open-account{
+    padding:13px 30px !important;
     border:1px solid var(--gold);
     border-radius:12px;
-
-    padding:13px 30px !important;
-
     color:var(--gold2) !important;
-
-    box-shadow:
-        inset 0 0 20px rgba(230,189,105,.05),
-        0 0 15px rgba(230,189,105,.04);
 }
-
-.open-account:hover{
-    background:rgba(230,189,105,.08);
-}
-
-
-/* MOBILE MENU BUTTON */
 
 .menu-button{
     display:none;
-
-    width:44px;
-    height:44px;
-
+    width:45px;
+    height:45px;
+    background:transparent;
     border:1px solid var(--gold);
     border-radius:8px;
-
-    background:transparent;
-
     color:var(--gold2);
     font-size:25px;
-
-    cursor:pointer;
 }
 
 
-/* =========================================================
+/* =========================
    HERO
-   ========================================================= */
+========================= */
 
 .hero{
     position:relative;
-
-    min-height:475px;
-
+    min-height:440px;
     overflow:hidden;
 
     background:
         radial-gradient(
-            circle at 70% 45%,
-            #12314c 0%,
-            #0a1825 38%,
-            #060d14 75%
+            circle at 70% 50%,
+            #173a58 0%,
+            #0a1b2a 35%,
+            #071019 75%
         );
 }
 
-
-/* TECH BACKGROUND */
-
-.hero::before{
+.hero:before{
     content:"";
-
     position:absolute;
     inset:0;
-
-    opacity:.5;
+    opacity:.55;
 
     background-image:
         linear-gradient(
             120deg,
-            transparent 0%,
-            rgba(56,113,177,.18) 31%,
-            transparent 32%
+            transparent 0 34%,
+            rgba(52,112,178,.25) 34.2%,
+            transparent 34.8%
         ),
         linear-gradient(
             30deg,
-            transparent 0%,
-            rgba(67,130,195,.15) 53%,
-            transparent 54%
+            transparent 0 58%,
+            rgba(55,116,181,.20) 58.2%,
+            transparent 58.7%
         ),
         linear-gradient(
             150deg,
-            transparent 0%,
-            rgba(220,178,83,.08) 64%,
-            transparent 65%
+            transparent 0 67%,
+            rgba(229,185,92,.12) 67.2%,
+            transparent 67.7%
         );
-    
+
     background-size:
         600px 260px,
         700px 300px,
-        800px 350px;
-    
-    animation:moveBackground 20s linear infinite;
+        850px 350px;
 }
 
-@keyframes moveBackground{
-    0%{
-        background-position:0 0,0 0,0 0;
-    }
-
-    100%{
-        background-position:300px 100px,-300px 120px,200px -100px;
-    }
-}
-
-
-/* LIGHT POINTS */
-
-.hero::after{
+.hero:after{
     content:"";
-
     position:absolute;
     inset:0;
-
-    pointer-events:none;
+    opacity:.45;
 
     background-image:
-        radial-gradient(circle,rgba(255,210,113,.8) 0 1px,transparent 2px),
-        radial-gradient(circle,rgba(76,148,226,.6) 0 1px,transparent 2px);
+        radial-gradient(
+            circle,
+            rgba(239,195,101,.9) 0 1px,
+            transparent 2px
+        ),
+        radial-gradient(
+            circle,
+            rgba(75,151,225,.7) 0 1px,
+            transparent 2px
+        );
 
-    background-size:140px 100px,170px 120px;
-
-    opacity:.35;
+    background-size:
+        150px 105px,
+        130px 100px;
 }
 
-
-/* HERO CONTAINER */
-
-.hero-container{
+.hero-inner{
     position:relative;
     z-index:2;
 
     width:92%;
-    max-width:1240px;
-
-    min-height:475px;
+    max-width:1310px;
+    min-height:440px;
 
     margin:auto;
 
     display:grid;
-    grid-template-columns:1.25fr .75fr;
-
+    grid-template-columns:1.3fr .7fr;
     align-items:center;
-
-    gap:50px;
+    gap:45px;
 }
 
-
-/* HERO TEXT */
-
-.hero-small{
+.hero-brand{
     color:var(--gold2);
-
     font-size:39px;
     font-weight:900;
-
-    margin-bottom:2px;
 }
 
 .hero h1{
     font-size:42px;
     line-height:1.05;
-
-    margin-bottom:9px;
-
     letter-spacing:-1px;
-}
-
-.hero h1 span{
-    color:#fff;
 }
 
 .hero-subtitle{
     color:var(--gold2);
-
     font-size:27px;
     font-weight:800;
-
-    margin-bottom:13px;
+    margin-top:5px;
 }
 
 .hero-subtitle span{
-    color:#7f8b99;
-    margin:0 4px;
+    color:#718091;
+    margin:0 5px;
 }
 
 .hero-description{
-    max-width:780px;
-
-    color:#f1f1f1;
-
+    max-width:800px;
+    margin-top:13px;
     font-size:17px;
     line-height:1.4;
-
     font-weight:700;
 }
-
-
-/* BUTTONS */
 
 .hero-buttons{
     display:flex;
     gap:22px;
-
     margin-top:20px;
 }
 
 .btn{
     min-height:48px;
-
     display:inline-flex;
     align-items:center;
     justify-content:center;
-
-    padding:12px 24px;
-
+    padding:12px 25px;
     border-radius:9px;
-
     font-size:17px;
     font-weight:900;
-
-    cursor:pointer;
-
     transition:.25s;
 }
 
@@ -425,93 +320,67 @@ header{
 }
 
 .btn-gold{
-    color:#101820;
-
-    background:linear-gradient(
-        135deg,
-        #f5d27f,
-        #dfb65e
-    );
-
-    box-shadow:0 8px 25px rgba(0,0,0,.3);
+    color:#111820;
+    background:linear-gradient(135deg,#f5d47f,#dfb65e);
 }
 
-.btn-outline{
-    color:#619be7;
-
-    border:2px solid #376eae;
-
-    background:rgba(7,16,25,.6);
+.btn-blue{
+    color:#62a0e8;
+    border:2px solid #3975b9;
+    background:rgba(5,14,23,.6);
 }
 
-.btn-outline:hover{
-    background:rgba(53,113,184,.12);
-}
-
-
-/* TRUST */
-
-.trust{
+.badges{
     display:flex;
-
     gap:34px;
-
     margin-top:13px;
 }
 
-.trust-item{
+.badge{
     display:flex;
     align-items:center;
-
     gap:8px;
-
-    color:#ddd;
-
+    color:#dedede;
     font-size:12px;
     font-weight:700;
 }
 
-.trust-icon{
+.badge-icon{
     color:var(--gold2);
     font-size:23px;
 }
 
 
-/* =========================================================
+/* =========================
    DASHBOARD
-   ========================================================= */
+========================= */
 
 .dashboard{
     padding:20px;
-
     border-radius:14px;
 
-    border:1px solid rgba(255,255,255,.18);
+    border:1px solid rgba(225,225,225,.2);
 
     background:
         linear-gradient(
             145deg,
-            rgba(17,30,43,.9),
-            rgba(7,15,24,.78)
+            rgba(17,30,43,.95),
+            rgba(6,14,23,.85)
         );
 
-    box-shadow:
-        0 25px 60px rgba(0,0,0,.45),
-        inset 0 0 25px rgba(255,255,255,.015);
+    box-shadow:0 25px 60px rgba(0,0,0,.45);
 }
 
 .dashboard-title{
     color:#d0d2d6;
-
     font-size:17px;
     font-weight:700;
 }
 
 .dashboard-balance{
-    margin-top:2px;
-
     font-size:35px;
     font-weight:900;
+    margin-top:2px;
 }
 
 .dashboard-balance small{
@@ -519,105 +388,91 @@ header{
 }
 
 .dashboard-growth{
-    color:#58bd94;
-
+    color:#53bc90;
     font-size:14px;
     font-weight:800;
-
-    margin-top:1px;
 }
 
 .dashboard-row{
     display:flex;
     align-items:center;
-
     gap:11px;
 
     padding:10px;
-
     margin-top:12px;
 
     border-radius:7px;
-
-    background:rgba(26,41,56,.72);
-}
-
-.dashboard-row.full{
-    margin-top:8px;
+    background:rgba(25,40,55,.75);
 }
 
 .dashboard-icon{
     width:29px;
     height:29px;
 
-    flex-shrink:0;
-
     display:grid;
     place-items:center;
 
+    flex-shrink:0;
     border-radius:6px;
 
     font-weight:900;
 }
 
 .dashboard-icon.gold{
-    color:#15202b;
+    color:#17212a;
     background:#e2b85e;
 }
 
 .dashboard-icon.blue{
-    color:#92c5ff;
-    background:#173f6b;
+    color:#91c4fa;
+    background:#174878;
 }
 
 .dashboard-icon.green{
-    color:#81d7ad;
-    background:#1c5c47;
+    color:#80d6aa;
+    background:#1d6049;
 }
 
 .dashboard-row b{
     display:block;
-
     font-size:13px;
 }
 
 .dashboard-row small{
     display:block;
-
     margin-top:2px;
-
-    color:#aeb8c3;
-
+    color:#b5bec8;
     font-size:11px;
 }
 
 
-/* =========================================================
-   GENERAL SECTIONS
-   ========================================================= */
+/* =========================
+   SECTIONS
+========================= */
 
-.section{
-    padding:22px 0;
+section{
+    scroll-margin-top:105px;
 }
 
-.section-container{
+.section{
+    padding:20px 0;
+}
+
+.container{
     width:92%;
     max-width:1240px;
     margin:auto;
 }
 
-.section-label{
+.section-tag{
     width:max-content;
-
     margin:0 auto 2px;
 
     padding:3px 14px;
-
     border-radius:10px;
 
-    color:#f2cf7c;
-
-    background:#20486f;
+    background:#214970;
+    color:#f1ce79;
 
     font-size:14px;
     font-weight:900;
@@ -625,70 +480,53 @@ header{
 
 .section-title{
     text-align:center;
-
-    font-size:27px;
-
-    margin-bottom:4px;
+    font-size:26px;
 }
 
 .section-description{
     max-width:1100px;
-
-    margin:0 auto 18px;
+    margin:3px auto 18px;
 
     text-align:center;
 
-    color:#e1e3e6;
-
+    color:#e0e2e5;
     font-size:15px;
-
-    line-height:1.3;
-
+    line-height:1.35;
     font-weight:700;
 }
 
 
-/* =========================================================
+/* =========================
    ABOUT
-   ========================================================= */
+========================= */
 
 .about{
-    background:
-        linear-gradient(
-            180deg,
-            #071019,
-            #0a1621
-        );
+    background:linear-gradient(#071019,#0a1621);
 }
 
 .about-grid{
     display:grid;
-
-    grid-template-columns:
-        repeat(3,1fr);
-
+    grid-template-columns:repeat(3,1fr);
     gap:25px;
 }
 
 .about-card{
+    min-height:75px;
+
     display:flex;
     align-items:center;
-
-    gap:15px;
-
-    min-height:75px;
+    gap:14px;
 
     padding:12px 17px;
 
     border-radius:10px;
-
     border:1px solid var(--border);
 
     background:
         linear-gradient(
             135deg,
-            rgba(8,17,27,.9),
-            rgba(7,14,22,.65)
+            rgba(8,17,27,.92),
+            rgba(7,14,22,.7)
         );
 }
 
@@ -702,88 +540,71 @@ header{
     place-items:center;
 
     border-radius:50%;
-
     font-size:24px;
 }
 
 .round-icon.gold{
-    color:#17212b;
-    background:#e4bb63;
+    color:#17212a;
+    background:#e3ba61;
 }
 
 .round-icon.blue{
-    color:#a5ceff;
-    background:#174a7d;
+    color:#a3ccff;
+    background:#174b7e;
 }
 
 .about-card h3{
     font-size:20px;
-
-    margin-bottom:1px;
+    margin-bottom:2px;
 }
 
 .about-card p{
-    color:#f0f0f0;
-
+    color:#eeeeee;
     font-size:13px;
-    font-weight:700;
-
     line-height:1.15;
+    font-weight:700;
 }
 
 
-/* =========================================================
+/* =========================
    SERVICES
-   ========================================================= */
+========================= */
 
 .services{
-    background:
-        linear-gradient(
-            180deg,
-            #0c1823,
-            #101d29
-        );
+    background:linear-gradient(#0c1823,#101d29);
 }
 
 .services-grid{
     display:grid;
-
     grid-template-columns:1fr 1fr;
-
-    gap:11px 45px;
+    gap:10px 45px;
 }
 
-.service{
+.service-card{
+    min-height:85px;
+
     display:flex;
     align-items:flex-start;
-
     gap:14px;
-
-    min-height:87px;
 
     padding:10px 17px;
 
     border-radius:10px;
-
     border:1px solid var(--border);
 
     background:
         linear-gradient(
             135deg,
-            rgba(7,14,21,.9),
-            rgba(9,18,28,.7)
+            rgba(7,14,21,.92),
+            rgba(9,18,28,.72)
         );
 
     transition:.25s;
 }
 
-.service:hover{
+.service-card:hover{
     transform:translateY(-3px);
-
     border-color:var(--gold2);
-
-    box-shadow:
-        0 10px 30px rgba(0,0,0,.2);
 }
 
 .service-icon{
@@ -796,64 +617,56 @@ header{
     place-items:center;
 
     border-radius:50%;
-
     font-size:24px;
 }
 
 .service-icon.gold{
-    color:#17212b;
-    background:#e3b95f;
+    color:#17212a;
+    background:#e2b85e;
 }
 
 .service-icon.blue{
-    color:#9bc8ff;
-    background:#184c80;
+    color:#9dc9ff;
+    background:#174a7d;
 }
 
-.service h3{
+.service-card h3{
     font-size:20px;
-
     margin-bottom:2px;
 }
 
-.service p{
-    color:#eeeeee;
-
+.service-card p{
+    color:#ededed;
     font-size:13px;
-
     line-height:1.12;
-
     font-weight:700;
 }
 
 .pill{
     display:inline-block;
-
-    padding:3px 13px;
-
-    margin-top:5px;
+    padding:3px 12px;
+    margin-top:4px;
 
     border-radius:8px;
 
     font-size:11px;
-
     font-weight:900;
 }
 
 .pill.gold{
-    color:#19212a;
-    background:#e9c86f;
+    color:#17212a;
+    background:#e9c86e;
 }
 
 .pill.blue{
     color:#fff;
-    background:#2b67a5;
+    background:#2c68a5;
 }
 
 
-/* =========================================================
+/* =========================
    SECURITY
-   ========================================================= */
+========================= */
 
 .security{
     background:#09141f;
@@ -861,54 +674,47 @@ header{
 
 .security-box{
     display:flex;
-
-    justify-content:space-between;
     align-items:center;
+    justify-content:space-between;
 
     gap:30px;
 
-    padding:27px 30px;
+    padding:26px 30px;
 
     border-radius:14px;
-
-    border:1px solid rgba(67,125,190,.3);
+    border:1px solid rgba(67,127,190,.35);
 
     background:
         linear-gradient(
             135deg,
-            rgba(10,24,38,.8),
+            rgba(10,24,38,.82),
             rgba(5,13,21,.8)
         );
 }
 
-.security-content .section-label{
+.security-box .section-tag{
     margin:0;
 }
 
-.security-content .section-title{
+.security-box h2{
     text-align:left;
-
     margin:6px 0;
 }
 
-.security-content p{
-    max-width:750px;
-
-    color:#c8cfd8;
-
+.security-box p{
+    max-width:780px;
+    color:#c9d0d8;
     font-size:14px;
-
-    line-height:1.5;
+    line-height:1.45;
 }
 
 
-/* =========================================================
+/* =========================
    FOOTER
-   ========================================================= */
+========================= */
 
-footer{
+.footer{
     background:#060e16;
-
     border-top:1px solid rgba(255,255,255,.05);
 }
 
@@ -917,110 +723,86 @@ footer{
     max-width:1240px;
 
     margin:auto;
+    padding:22px 0 18px;
 
     display:grid;
-
-    grid-template-columns:
-        1.1fr 1.1fr .9fr;
+    grid-template-columns:1.05fr 1.1fr .9fr;
 
     gap:45px;
-
-    padding:22px 0;
 }
 
 .footer-logo{
     font-size:23px;
 }
 
-.footer-brand-subtitle{
-    color:var(--gold2);
-
-    margin-top:3px;
-
-    font-weight:800;
-
-    font-size:14px;
+.footer-logo .cube{
+    width:46px;
+    height:46px;
 }
 
-.footer-brand-description{
-    color:#dfe1e5;
+.footer-subtitle{
+    color:var(--gold2);
+    font-size:14px;
+    font-weight:800;
+    margin-top:3px;
+}
 
-    max-width:320px;
-
+.footer-description{
+    max-width:340px;
     margin-top:8px;
 
+    color:#e0e2e6;
     font-size:12px;
-
     line-height:1.4;
-
     font-weight:700;
 }
 
 .footer-column h4{
-    color:#5d94df;
-
+    color:#5e95df;
     font-size:14px;
-
     margin-bottom:9px;
 }
 
 .wallet{
-    margin:7px 0;
-
-    color:#e3e5e8;
-
+    color:#e0e2e5;
     font-size:12px;
-
     font-weight:700;
+    margin:7px 0;
 }
 
 .wallet span{
     display:block;
-
     color:#fff;
-
     font-family:monospace;
-
     font-size:11px;
-
     word-break:break-all;
-
     margin-top:2px;
 }
 
-.contact-item{
+.contact-line{
     display:flex;
-
     align-items:flex-start;
-
     gap:8px;
 
     margin:8px 0;
 
-    color:#e4e5e8;
-
+    color:#e2e4e7;
     font-size:12px;
-
     font-weight:700;
 }
 
-.contact-item a{
-    transition:.2s;
-}
-
-.contact-item a:hover{
+.contact-line a:hover{
     color:var(--gold2);
 }
 
 .footer-bottom{
-    padding:11px 15px;
+    border-top:1px solid rgba(255,255,255,.08);
+
+    padding:10px 15px;
 
     text-align:center;
 
-    border-top:1px solid rgba(255,255,255,.08);
-
-    color:#bfc4cc;
-
+    color:#bdc2c9;
     font-size:11px;
 }
 
@@ -1029,15 +811,15 @@ footer{
 }
 
 
-/* =========================================================
-   FLOATING WHATSAPP
-   ========================================================= */
+/* =========================
+   WHATSAPP
+========================= */
 
 .whatsapp-float{
     position:fixed;
 
-    right:20px;
-    bottom:20px;
+    right:19px;
+    bottom:19px;
 
     z-index:999;
 
@@ -1049,16 +831,15 @@ footer{
 
     border-radius:50%;
 
-    color:white;
-
     background:#25D366;
+    color:#fff;
 
     font-size:28px;
+    font-weight:900;
 
-    box-shadow:
-        0 7px 25px rgba(0,0,0,.4);
+    box-shadow:0 8px 28px rgba(0,0,0,.45);
 
-    transition:.25s;
+    transition:.2s;
 }
 
 .whatsapp-float:hover{
@@ -1066,21 +847,21 @@ footer{
 }
 
 
-/* =========================================================
+/* =========================
    MOBILE
-   ========================================================= */
+========================= */
 
-@media(max-width:1000px){
+@media(max-width:1050px){
 
-    .menu{
+    .nav{
         gap:20px;
     }
 
-    .menu a{
+    .nav a{
         font-size:14px;
     }
 
-    .hero-container{
+    .hero-inner{
         grid-template-columns:1fr;
     }
 
@@ -1104,15 +885,19 @@ footer{
 
 @media(max-width:720px){
 
-    .navbar{
+    .header{
         height:76px;
+    }
+
+    .navbar{
+        width:91%;
     }
 
     .logo{
         font-size:18px;
     }
 
-    .logo-cube{
+    .cube{
         width:42px;
         height:42px;
     }
@@ -1121,63 +906,58 @@ footer{
         display:block;
     }
 
-    .menu{
-        position:absolute;
-
+    .nav{
         display:none;
+
+        position:absolute;
 
         top:76px;
         left:4%;
         right:4%;
 
-        padding:15px;
+        padding:14px;
 
         flex-direction:column;
         align-items:stretch;
 
         gap:0;
 
-        border-radius:10px;
-
-        border:1px solid rgba(230,189,105,.3);
-
         background:#08121c;
 
-        box-shadow:0 20px 50px rgba(0,0,0,.45);
+        border:1px solid rgba(230,189,105,.3);
+        border-radius:10px;
+
+        box-shadow:0 20px 45px rgba(0,0,0,.45);
     }
 
-    .menu.show{
+    .nav.show{
         display:flex;
     }
 
-    .menu a{
+    .nav a{
         padding:12px;
-
         font-size:15px;
     }
 
-    .menu a.active::after{
+    .nav a.active:after{
         display:none;
     }
 
     .open-account{
         text-align:center;
-
-        margin-top:7px;
+        margin-top:5px;
     }
-
 
     .hero{
-        min-height:550px;
+        min-height:535px;
     }
 
-    .hero-container{
-        min-height:550px;
-
+    .hero-inner{
+        min-height:535px;
         width:90%;
     }
 
-    .hero-small{
+    .hero-brand{
         font-size:29px;
     }
 
@@ -1195,52 +975,28 @@ footer{
 
     .hero-buttons{
         flex-direction:column;
-
         gap:10px;
     }
 
-    .trust{
+    .badges{
         gap:14px;
-
         flex-wrap:wrap;
-    }
-
-    .section{
-        padding:19px 0;
-    }
-
-    .section-title{
-        font-size:24px;
-    }
-
-    .about-card h3{
-        font-size:17px;
-    }
-
-    .service h3{
-        font-size:17px;
     }
 
     .security-box{
         flex-direction:column;
-
         align-items:flex-start;
-
         padding:22px;
     }
 
     .footer-main{
         grid-template-columns:1fr;
-
         gap:25px;
     }
 
-    .whatsapp-float{
-        width:54px;
-        height:54px;
-
-        right:15px;
-        bottom:15px;
+    .about-card h3,
+    .service-card h3{
+        font-size:17px;
     }
 }
 
@@ -1253,15 +1009,15 @@ footer{
 
 <!-- =====================================================
      HEADER
-     ===================================================== -->
+===================================================== -->
 
-<header>
+<header class="header">
 
 <div class="navbar">
 
 <a href="#inicio" class="logo">
 
-<div class="logo-cube"></div>
+<span class="cube"></span>
 
 <span>TKS EXCHANGE</span>
 
@@ -1271,12 +1027,14 @@ footer{
 <button
 class="menu-button"
 id="menuButton"
-aria-label="Abrir menú">
+type="button">
+
 ☰
+
 </button>
 
 
-<nav class="menu" id="menu">
+<nav class="nav" id="nav">
 
 <a href="#inicio" class="active">
 Inicio
@@ -1298,12 +1056,15 @@ Seguridad
 Contacto
 </a>
 
+
 <a
-href="#"
-class="open-account whatsapp"
-data-message="Hola TKS EXCHANGE, quiero abrir una cuenta. Me gustaría conocer los requisitos."
->
+class="open-account"
+href="https://wa.me/16837763926?text=Hola%20TKS%20EXCHANGE%2C%20quiero%20abrir%20una%20cuenta.%20Me%20gustaria%20conocer%20los%20requisitos."
+target="_blank"
+rel="noopener">
+
 Abrir Cuenta
+
 </a>
 
 </nav>
@@ -1316,31 +1077,33 @@ Abrir Cuenta
 
 <!-- =====================================================
      HERO
-     ===================================================== -->
+===================================================== -->
 
 <section class="hero" id="inicio">
 
-<div class="hero-container">
+<div class="hero-inner">
 
 
-<div class="hero-text">
+<div>
 
-<div class="hero-small">
+<div class="hero-brand">
 TKS EXCHANGE
 </div>
 
 
 <h1>
-Soluciones Digitales <span>&</span> Remesas
+Soluciones Digitales &amp; Remesas
 </h1>
 
 
 <div class="hero-subtitle">
+
 Seguridad
 <span>•</span>
 Rapidez
 <span>•</span>
 Confianza
+
 </div>
 
 
@@ -1355,43 +1118,54 @@ Pagos en CUP, MLC y Zelle con soporte 24/7.
 
 <div class="hero-buttons">
 
+
 <a
-href="#"
-class="btn btn-gold whatsapp"
-data-message="Hola TKS EXCHANGE, quiero enviar una remesa de USA a Cuba. Necesito información sobre el proceso."
->
+class="btn btn-gold"
+href="https://wa.me/16837763926?text=Hola%20TKS%20EXCHANGE%2C%20quiero%20enviar%20una%20remesa%20de%20USA%20a%20Cuba.%20Necesito%20informacion%20sobre%20el%20proceso."
+target="_blank"
+rel="noopener">
+
 Enviar Remesa ahora →
+
 </a>
 
 
 <a
-href="#"
-class="btn btn-outline whatsapp"
-data-message="Hola TKS EXCHANGE, quiero cotizar USDT. ¿Cuál es la tasa actual?"
->
+class="btn btn-blue"
+href="https://wa.me/16837763926?text=Hola%20TKS%20EXCHANGE%2C%20quiero%20cotizar%20USDT.%20Cual%20es%20la%20tasa%20actual%3F"
+target="_blank"
+rel="noopener">
+
 Cotizar USDT
+
 </a>
+
 
 </div>
 
 
-<div class="trust">
+<div class="badges">
 
-<div class="trust-item">
 
-<span class="trust-icon">♢</span>
+<div class="badge">
+
+<span class="badge-icon">
+♢
+</span>
 
 <span>
 Licenciado<br>
-& Regulado
+&amp; Regulado
 </span>
 
 </div>
 
 
-<div class="trust-item">
+<div class="badge">
 
-<span class="trust-icon">▣</span>
+<span class="badge-icon">
+▣
+</span>
 
 <span>
 Encriptado<br>
@@ -1401,9 +1175,11 @@ Encriptado<br>
 </div>
 
 
-<div class="trust-item">
+<div class="badge">
 
-<span class="trust-icon">◷</span>
+<span class="badge-icon">
+◷
+</span>
 
 <span>
 Soporte 24/7
@@ -1411,13 +1187,16 @@ Soporte 24/7
 
 </div>
 
-</div>
 
 </div>
 
+</div>
 
 
-<!-- DASHBOARD -->
+
+<!-- =====================================================
+     DASHBOARD
+===================================================== -->
 
 <div class="dashboard">
 
@@ -1436,11 +1215,12 @@ $12,450.80 <small>USD</small>
 
 <div class="dashboard-row">
 
-<div class="dashboard-icon gold">
+<span class="dashboard-icon gold">
 →
-</div>
+</span>
 
 <div>
+
 <b>
 Recibir USDT - Recibido
 </b>
@@ -1448,6 +1228,7 @@ Recibir USDT - Recibido
 <small>
 +500 USDT
 </small>
+
 </div>
 
 </div>
@@ -1455,11 +1236,12 @@ Recibir USDT - Recibido
 
 <div class="dashboard-row">
 
-<div class="dashboard-icon blue">
+<span class="dashboard-icon blue">
 ▤
-</div>
+</span>
 
 <div>
+
 <b>
 Remesa a Cuba - MLC
 </b>
@@ -1467,18 +1249,20 @@ Remesa a Cuba - MLC
 <small>
 150,000
 </small>
-</div>
 
 </div>
 
+</div>
 
-<div class="dashboard-row full">
 
-<div class="dashboard-icon green">
+<div class="dashboard-row">
+
+<span class="dashboard-icon green">
 ✓
-</div>
+</span>
 
 <div>
+
 <b>
 Pago Zelle
 </b>
@@ -1486,6 +1270,7 @@ Pago Zelle
 <small>
 Confirmado
 </small>
+
 </div>
 
 </div>
@@ -1500,6 +1285,631 @@ Confirmado
 
 <!-- =====================================================
      QUIENES SOMOS
-     ===================================================== -->
+===================================================== -->
 
-<section class="section about" id="quienes">
+<section
+class="section about"
+id="quienes">
+
+<div class="container">
+
+<div class="section-tag">
+Sobre Nosotros
+</div>
+
+<h2 class="section-title">
+Quienes Somos
+</h2>
+
+<p class="section-description">
+
+Somos una agencia cubana de soluciones digitales
+especializada en remesas y criptomonedas.
+Facilitamos transacciones seguras, rápidas y confiables
+entre Estados Unidos y Cuba, ayudando a familias y
+negocios a conectar sin fronteras desde 2020.
+
+</p>
+
+
+<div class="about-grid">
+
+
+<div class="about-card">
+
+<span class="round-icon gold">
+♢
+</span>
+
+<div>
+
+<h3>
+Nuestra Misión
+</h3>
+
+<p>
+Brindar soluciones financieras accesibles y seguras
+para la comunidad cubana en el exterior.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="about-card">
+
+<span class="round-icon blue">
+◎
+</span>
+
+<div>
+
+<h3>
+Nuestra Visión
+</h3>
+
+<p>
+Ser el puente digital más confiable entre USA
+y Cuba en soluciones cripto.
+</p>
+
+</div>
+
+</div>
+
+
+<div class="about-card">
+
+<span class="round-icon gold">
+♧
+</span>
+
+<div>
+
+<h3>
+Nuestros Valores
+</h3>
+
+<p>
+Transparencia, Confianza y Compromiso
+con cada cliente.
+</p>
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SERVICIOS
+===================================================== -->
+
+<section
+class="section services"
+id="servicios">
+
+<div class="container">
+
+<div class="section-tag">
+Nuestros Servicios
+</div>
+
+<h2 class="section-title">
+Servicios
+</h2>
+
+<p class="section-description">
+Soluciones financieras digitales diseñadas para ti
+</p>
+
+
+<div class="services-grid">
+
+
+<!-- REMESAS -->
+
+<a
+class="service-card"
+href="https://wa.me/16837763926?text=Hola%20TKS%20EXCHANGE%2C%20estoy%20interesado%20en%20Remesas%20USA-Cuba.%20Quiero%20conocer%20la%20comision%20y%20el%20proceso."
+target="_blank"
+rel="noopener">
+
+<span class="service-icon gold">
+→
+</span>
+
+<div>
+
+<h3>
+Remesas USA-Cuba 4%
+</h3>
+
+<p>
+Envíos rápidos a Cuba con la comisión más baja
+del mercado. Entrega en CUP en menos de 30 minutos.
+</p>
+
+<span class="pill gold">
+Comisión solo 4%
+</span>
+
+</div>
+
+</a>
+
+
+
+<!-- USDT -->
+
+<a
+class="service-card"
+href="https://wa.me/16837763926?text=Hola%20TKS%20EXCHANGE%2C%20estoy%20interesado%20en%20Compra%20y%20Venta%20de%20USDT.%20Quiero%20conocer%20la%20tasa%20actual."
+target="_blank"
+rel="noopener">
+
+<span class="service-icon blue">
+◎
+</span>
+
+<div>
+
+<h3>
+Compra Venta USDT
+</h3>
+
+<p>
+Compra y vende USDT al mejor precio del mercado.
+Liquidez inmediata y soporte personalizado.
+</p>
+
+<span class="pill blue">
+Tasa Preferencial
+</span>
+
+</div>
+
+</a>
+
+
+
+<!-- PAGOS -->
+
+<a
+class="service-card"
+href="https://wa.me/16837763926?text=Hola%20TKS%20EXCHANGE%2C%20quiero%20consultar%20sobre%20Pagos%20en%20CUP%2C%20MLC%20y%20Zelle."
+target="_blank"
+rel="noopener">
+
+<span class="service-icon gold">
+▤
+</span>
+
+<div>
+
+<h3>
+Pagos CUP • MLC • Zelle
+</h3>
+
+<p>
+Aceptamos y realizamos pagos en CUP, MLC y Zelle.
+Seguro, rápido y sin complicaciones.
+</p>
+
+<span class="pill gold">
+Múltiples Métodos
+</span>
+
+</div>
+
+</a>
+
+
+
+<!-- DEPOSITOS -->
+
+<a
+class="service-card"
+href="https://wa.me/16837763926?text=Hola%20TKS%20EXCHANGE%2C%20quiero%20informacion%20sobre%20Depositos%20Seguros%20y%20sus%20condiciones."
+target="_blank"
+rel="noopener">
+
+<span class="service-icon blue">
+♢
+</span>
+
+<div>
+
+<h3>
+Depósitos Seguros
+</h3>
+
+<p>
+Fondos protegidos con almacenamiento frío y seguridad
+multipapa. Tu dinero seguro siempre.
+</p>
+
+<span class="pill blue">
+100% Seguro
+</span>
+
+</div>
+
+</a>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SEGURIDAD
+===================================================== -->
+
+<section
+class="section security"
+id="seguridad">
+
+<div class="container">
+
+<div class="security-box">
+
+<div>
+
+<div class="section-tag">
+Seguridad
+</div>
+
+<h2 class="section-title">
+Tu seguridad es nuestra prioridad
+</h2>
+
+<p>
+
+Trabajamos para que cada solicitud tenga información
+clara, comunicación directa y seguimiento. Antes de
+enviar fondos, confirma siempre los datos de la
+operación por nuestro WhatsApp oficial.
+
+</p>
+
+</div>
+
+
+<a
+class="btn btn-gold"
+href="https://wa.me/16837763926?text=Hola%20TKS%20EXCHANGE%2C%20necesito%20hablar%20con%20soporte."
+target="_blank"
+rel="noopener">
+
+Hablar con soporte →
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer
+class="footer"
+id="contacto">
+
+<div class="footer-main">
+
+
+<!-- MARCA -->
+
+<div>
+
+<div class="logo footer-logo">
+
+<span class="cube"></span>
+
+<span>
+TKS EXCHANGE
+</span>
+
+</div>
+
+<div class="footer-subtitle">
+Soluciones Digitales &amp; Remesas para Cuba
+</div>
+
+<p class="footer-description">
+
+Agencia cubana de soluciones digitales.
+Operaciones seguras y confiables desde 2020.
+
+</p>
+
+</div>
+
+
+
+<!-- BILLETERAS -->
+
+<div class="footer-column">
+
+<h4>
+BILLETERAS OFICIALES
+</h4>
+
+
+<div class="wallet">
+
+<b>
+BEP20:
+</b>
+
+<span>
+0x5E867C98d38e6e9606eb9549d8807D9EF845cD80
+</span>
+
+</div>
+
+
+<div class="wallet">
+
+<b>
+TRC20:
+</b>
+
+<span>
+TFEk6ihWUTuyAHPEhgjBAHTZ8kSmYIuVk
+</span>
+
+</div>
+
+</div>
+
+
+
+<!-- CONTACTO -->
+
+<div class="footer-column">
+
+<h4>
+CONTACTO
+</h4>
+
+
+<div class="contact-line">
+
+<span>✉</span>
+
+<a
+href="https://wa.me/16837763926?text=Hola%20TKS%20EXCHANGE%2C%20quiero%20comunicarme%20con%20ustedes."
+target="_blank"
+rel="noopener">
+
+soporte@tksexchange.cu
+
+</a>
+
+</div>
+
+
+<div class="contact-line">
+
+<span>⌖</span>
+
+<span>
+La Habana, Cuba • Miami, USA
+</span>
+
+</div>
+
+
+<div class="contact-line">
+
+<span>◷</span>
+
+<span>
+Atención 24/7 • 365 días
+</span>
+
+</div>
+
+
+<div class="contact-line">
+
+<span>☎</span>
+
+<a
+href="https://wa.me/16837763926"
+target="_blank"
+rel="noopener">
+
++1 (683) 776-3926
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- FOOTER BOTTOM -->
+
+<div class="footer-bottom">
+
+© 2026 TKS EXCHANGE.
+Todos los derechos reservados.
+
+&nbsp; • &nbsp;
+
+<a
+href="https://wa.me/16837763926?text=Hola%20TKS%20EXCHANGE%2C%20quiero%20consultar%20los%20Terminos%20y%20Condiciones."
+target="_blank"
+rel="noopener">
+
+Términos y Condiciones
+
+</a>
+
+&nbsp; • &nbsp;
+
+<a
+href="https://wa.me/16837763926?text=Hola%20TKS%20EXCHANGE%2C%20quiero%20consultar%20la%20Politica%20de%20Privacidad."
+target="_blank"
+rel="noopener">
+
+Política de Privacidad
+
+</a>
+
+&nbsp; • &nbsp;
+
+KYC/AML
+
+</div>
+
+</footer>
+
+
+
+<!-- =====================================================
+     WHATSAPP FLOTANTE
+===================================================== -->
+
+<a
+class="whatsapp-float"
+href="https://wa.me/16837763926?text=Hola%20TKS%20EXCHANGE%2C%20quiero%20informacion%20sobre%20sus%20servicios."
+target="_blank"
+rel="noopener"
+aria-label="WhatsApp">
+
+☎
+
+</a>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+     MENÚ MÓVIL + NAVEGACIÓN ACTIVA
+===================================================== -->
+
+<script>
+
+const menuButton =
+document.getElementById("menuButton");
+
+const nav =
+document.getElementById("nav");
+
+
+menuButton.addEventListener(
+"click",
+function(){
+
+    nav.classList.toggle("show");
+
+});
+
+
+document
+.querySelectorAll(".nav a")
+.forEach(function(link){
+
+    link.addEventListener(
+    "click",
+    function(){
+
+        nav.classList.remove("show");
+
+    });
+
+});
+
+
+const sections =
+document.querySelectorAll("section[id]");
+
+const navLinks =
+document.querySelectorAll(
+".nav a[href^='#']"
+);
+
+
+const observer =
+new IntersectionObserver(
+
+function(entries){
+
+    entries.forEach(
+    function(entry){
+
+        if(entry.isIntersecting){
+
+            navLinks.forEach(
+            function(link){
+
+                link.classList.remove(
+                    "active"
+                );
+
+            });
+
+
+            const current =
+            document.querySelector(
+                '.nav a[href="#' +
+                entry.target.id +
+                '"]'
+            );
+
+
+            if(current){
+
+                current.classList.add(
+                    "active"
+                );
+
+            }
+
+        }
+
+    });
+
+},
+{
+    rootMargin:
+    "-35% 0px -55% 0px"
+});
+
+
+sections.forEach(
+function(section){
+
+    observer.observe(section);
+
+});
+
+</script>
+
+</body>
+</html>
